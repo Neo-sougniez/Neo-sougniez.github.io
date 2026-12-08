@@ -1,0 +1,71 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio de Néo Sougniez, étudiant en BUT R&T"><title>Programmer | Néo Sougniez</title><link rel="icon" href="assets/favicon.ico"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="style.css" rel="stylesheet"></head><body><nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Navigation principale"><div class="container"><a class="navbar-brand" href="index.html">NS / PORTFOLIO</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link "  href="index.html">Accueil</a></li><li class="nav-item"><a class="nav-link "  href="cv.html">CV</a></li><li class="nav-item"><a class="nav-link "  href="portfolio.html">Portfolio</a></li><li class="nav-item"><a class="nav-link "  href="projets.html">Projets</a></li></ul></div></div></nav><main><header class="pagehead container"><p class="eyebrow">Compétence 03</p><h1>Programmer</h1><p>Créer des outils et applications informatiques pour les R&T.</p></header><section class="container pb-5"><article class="panel"><p class="eyebrow">SAÉ 1.04</p><h2>Site web personnel</h2><p>Adaptation du template Grayscale, navigation entre pages, mise en page responsive et utilisation de Bootstrap via CDN.</p><pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;div class="col-12 col-md-6 col-lg-4"&gt;...&lt;/div&gt;</pre><p><strong>AC13.04 :</strong> Connaître l’architecture et les technologies d’un site Web.</p><a href="index.html">Voir la réalisation</a></article><section class="mt-5" aria-labelledby="python"><p class="eyebrow">Projets complémentaires · Hors SAÉ</p><h2 id="python">Mes programmes Python</h2><p>Exemples reconstitués ou ajoutés pour illustrer mes connaissances en programmation. Ils ne constituent pas des traces officielles de SAÉ. Ils illustrent notamment les notions liées à l’AC13.03 (traduire un algorithme dans un langage et pour un environnement donné).</p><div class="row g-4"><div class="col-12 col-md-6 col-lg-4"><article class="panel d-flex flex-column"><h3 class="h5">Calcul d’un total</h3><p>Additionner des entiers jusqu’à dépasser 50.</p><p><strong>Notions :</strong> Boucles while, variables et saisie.</p><details class="mb-3"><summary>Afficher le code Python</summary><pre class="mt-2"><code>total = 0
+while total &lt;= 50:
+    nombre = int(input(&quot;Entrez un entier : &quot;))
+    total += nombre
+    print(&quot;Le total est de&quot;, total)
+</code></pre></details><a class="btn btn-primary mt-auto" href="programmes/total.py" download>Télécharger le programme</a></article></div><div class="col-12 col-md-6 col-lg-4"><article class="panel d-flex flex-column"><h3 class="h5">Contrôle de saisie</h3><p>Demander un entier jusqu’à obtenir une valeur supérieure ou égale à 20.</p><p><strong>Notions :</strong> Conditions et boucles.</p><details class="mb-3"><summary>Afficher le code Python</summary><pre class="mt-2"><code>nombre = int(input(&quot;Entrez un entier : &quot;))
+while nombre &lt; 20:
+    nombre = int(input(&quot;Entrez un entier : &quot;))
+print(&quot;Le dernier nombre que vous avez entré était&quot;, nombre)
+</code></pre></details><a class="btn btn-primary mt-auto" href="programmes/dernier_nombre.py" download>Télécharger le programme</a></article></div><div class="col-12 col-md-6 col-lg-4"><article class="panel d-flex flex-column"><h3 class="h5">Nombre mystère</h3><p>Deviner un nombre aléatoire grâce aux indications du programme.</p><p><strong>Notions :</strong> Aléatoire, conditions et boucles.</p><details class="mb-3"><summary>Afficher le code Python</summary><pre class="mt-2"><code>from random import randint
+secret = randint(0, 100)
+essais = 0
+nombre = -1
+while nombre != secret:
+    nombre = int(input(&quot;Votre proposition : &quot;))
+    essais += 1
+    if nombre &lt; secret:
+        print(&quot;Plus grand&quot;)
+    elif nombre &gt; secret:
+        print(&quot;Plus petit&quot;)
+print(&quot;Bien joué, vous avez fait&quot;, essais, &quot;essais&quot;)
+</code></pre></details><a class="btn btn-primary mt-auto" href="programmes/devine.py" download>Télécharger le programme</a></article></div><div class="col-12 col-md-6 col-lg-4"><article class="panel d-flex flex-column"><h3 class="h5">Algorithmes de tri</h3><p>Organiser les valeurs d’une liste.</p><p><strong>Notions :</strong> Listes, fonctions et algorithmes.</p><details class="mb-3"><summary>Afficher le code Python</summary><pre class="mt-2"><code>def tri_selection(liste):
+    for i in range(len(liste)):
+        m = min(range(i, len(liste)), key=lambda j: liste[j])
+        liste[i], liste[m] = liste[m], liste[i]
+    return liste
+
+def tri_insertion(liste):
+    for i in range(1, len(liste)):
+        x = liste[i]
+        j = i - 1
+        while j &gt;= 0 and liste[j] &gt; x:
+            liste[j+1] = liste[j]
+            j -= 1
+        liste[j+1] = x
+    return liste
+
+def tri_bulle(liste):
+    for i in range(len(liste)-1, 0, -1):
+        for j in range(i):
+            if liste[j] &gt; liste[j+1]:
+                liste[j], liste[j+1] = liste[j+1], liste[j]
+    return liste
+
+if __name__ == &quot;__main__&quot;:
+    print(tri_selection([8,3,5,2,9,4]))
+</code></pre></details><a class="btn btn-primary mt-auto" href="programmes/tris.py" download>Télécharger le programme</a></article></div><div class="col-12 col-md-6 col-lg-4"><article class="panel d-flex flex-column"><h3 class="h5">Vérification IPv4</h3><p>Vérifier la validité d’une adresse IPv4.</p><p><strong>Notions :</strong> Chaînes de caractères et validation.</p><details class="mb-3"><summary>Afficher le code Python</summary><pre class="mt-2"><code>def ipv4_valide(ip):
+    parties = ip.split(&quot;.&quot;)
+    return len(parties) == 4 and all(p.isascii() and p.isdigit() and 0 &lt;= int(p) &lt;= 255 for p in parties)
+
+if __name__ == &quot;__main__&quot;:
+    print(ipv4_valide(input(&quot;Adresse IPv4 : &quot;)))
+</code></pre></details><a class="btn btn-primary mt-auto" href="programmes/ip.py" download>Télécharger le programme</a></article></div><div class="col-12 col-md-6 col-lg-4"><article class="panel d-flex flex-column"><h3 class="h5">Calculateur réseau IPv4</h3><p>Calculer le réseau, le masque et l’adresse de diffusion.</p><p><strong>Notions :</strong> Bibliothèque standard Python et adressage IP.</p><details class="mb-3"><summary>Afficher le code Python</summary><pre class="mt-2"><code>from ipaddress import IPv4Interface
+
+adresse = IPv4Interface(input(&quot;Adresse IPv4 avec préfixe : &quot;))
+print(&quot;Réseau :&quot;, adresse.network.network_address)
+print(&quot;Masque :&quot;, adresse.network.netmask)
+print(&quot;Broadcast :&quot;, adresse.network.broadcast_address)
+</code></pre></details><a class="btn btn-primary mt-auto" href="programmes/reseau.py" download>Télécharger le programme</a></article></div><div class="col-12 col-md-6 col-lg-4"><article class="panel d-flex flex-column"><h3 class="h5">Calculs sur un cercle</h3><p>Calculer des grandeurs géométriques.</p><p><strong>Notions :</strong> Calculs numériques et module math.</p><details class="mb-3"><summary>Afficher le code Python</summary><pre class="mt-2"><code>from math import pi
+
+def aire(r):
+    return pi * r**2
+
+def perimetre(r):
+    return 2 * pi * r
+
+if __name__ == &quot;__main__&quot;:
+    r = float(input(&quot;Rayon : &quot;))
+    print(aire(r), perimetre(r))
+</code></pre></details><a class="btn btn-primary mt-auto" href="programmes/cercle.py" download>Télécharger le programme</a></article></div></div></section><p class="mt-3"><a href="portfolio.html">Retour au portfolio</a></p></section></main><footer><div class="container d-flex flex-wrap justify-content-between gap-3"><span>© 2026 Néo Sougniez</span><a href="mentions.html">Mentions légales et crédits</a></div></footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
